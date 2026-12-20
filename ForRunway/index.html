@@ -129,7 +129,7 @@ const P = [
    ['Event','',[['shf-talk','','w'],['shf-chairs',''],['shf-mic',''],['shf-team','','w']]]
   ]},
  {id:'posters', label:'Poster design, Midjourney', title:'Club posters', thumb:'poster-thumb',
-  lead:'Posters for club nights in Tokyo, 2024 to 2026. I generate the images in Midjourney, then compose and set the type by hand, so each series keeps one world across many dates.',
+  lead:'',
   credits:'Art direction, typography: Yoshiaki Kanasashi<br>Images: Midjourney',
   steps:[
    ['Work','',[['poster-sep-45',''],['poster-bw-45',''],['poster-black-45',''],['poster-hands-45',''],['poster-head-45',''],['poster-egg-45','']]]
@@ -153,7 +153,7 @@ function render(id){const i=P.findIndex(x=>x.id===id),p=P[i];
  const hd=`<header class="u"><a href="#">${NAME}</a><span>Designer, art director</span></header>`;
  const L=`<div class="dl"><header class="u"><a href="#">${NAME}</a><span>Designer, art director</span></header><div class="dsr"><p class="dst">${ST}</p><p class="dlk"><a href="https://www.instagram.com/yoshi_twin_b/" target="_blank" rel="noopener">Instagram</a><a href="mailto:yoshikanamcnai@gmail.com">yoshikanamcnai@gmail.com</a></p></div><div class="tl">${P.map((x,j)=>`<a href="#${x.id}"${x.id===id?' class="on"':''} data-dm="${x.thumb}" data-dn="${x.title}" data-dx="${j}" data-dl="${x.label}"><img class="th" src="img/${x.thumb}.jpg" alt=""><span class="tx"><span class="u s c">${x.label}</span><span class="t">${tt(x.title)}</span></span></a>`).join('')}</div></div>`;
  if(!p)return `<div class="dhome">${L}<div class="dr"><div class="u s dbar">&nbsp;</div><a href="#taste-of-salt" id="dmedia"><video src="img/siza-opening.mp4" poster="img/siza-opening.jpg" autoplay muted loop playsinline></video></a><div class="dcap"><div><div class="u s" id="dcl">Short film, AI</div><div class="t" id="dct">Taste of Salt</div></div><p id="dcx">${P[0].lead}</p></div></div></div>`;
- return `<div class="dhome dp">${L}<div class="dr"><div class="art pane">${p.hero||p.video?`<div class="hero">${hero(p)}</div>`:''}<div class="meta"><div class="ml"><div class="u s">${p.label}</div><h2>${tt(p.title)}</h2></div><div class="mr"><p>${nb(p.lead)}</p>${p.lead2?`<p>${nb(p.lead2)}</p>`:''}<p class="m">${p.credits}</p></div></div>${p.steps.map(([h,t,g])=>`<div class="meta st"><div class="ml"><h3>${h}</h3></div><div class="mr">${nb(t)}</div></div><div class="ag${p.id==='posters'?' c3':''}">${fig(g)}</div>`).join('')}<p class="u s" style="text-align:center;margin:80px auto 0;max-width:none;width:100%"><a href="#${P[(i+1)%P.length].id}">Next: ${P[(i+1)%P.length].title.split(':')[0]} →</a></p></div></div></div>`}
+ return `<div class="dhome dp">${L}<div class="dr"><div class="art pane">${p.hero||p.video?`<div class="hero">${hero(p)}</div>`:''}<div class="meta"><div class="ml"><div class="u s">${p.label}</div><h2>${tt(p.title)}</h2></div><div class="mr">${p.lead?`<p>${nb(p.lead)}</p>`:''}${p.lead2?`<p>${nb(p.lead2)}</p>`:''}<p class="m">${p.credits}</p></div></div>${p.steps.map(([h,t,g])=>`<div class="meta st"><div class="ml"><h3>${h}</h3></div><div class="mr">${nb(t)}</div></div><div class="ag${p.id==='posters'?' c3':''}">${fig(g)}</div>`).join('')}<p class="u s" style="text-align:center;margin:80px auto 0;max-width:none;width:100%"><a href="#${P[(i+1)%P.length].id}">Next: ${P[(i+1)%P.length].title.split(':')[0]} →</a></p></div></div></div>`}
 function go(){
  const id=decodeURIComponent(location.hash.slice(1));
  $('#app').innerHTML=render(id);
