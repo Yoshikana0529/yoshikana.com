@@ -97,11 +97,11 @@ const P = [
    ['Result','<p>A chair built from generated drawings, on the first test. The failure I fixed along the way: renders read as fake because grain ran the wrong way on every part. GrainMapper now lays grain along each part’s long axis, so a client sees real joinery before anything is cut.</p>',
      [['shiro-grain','GrainMapper, before and after.','w']]]
   ]},
- {id:'flex-iron-horse', label:'AI workflow, client proposal', title:'FLEX Iron Horse: generating a full interior design package', thumb:'flex-g12',
+ {id:'interior-design-package', label:'AI workflow, client proposal', title:'Interior Design Package', thumb:'flex-g12',
   hero:'flex-g12',
-  lead:'For the client FLEX Iron Horse, I replaced the usual PDF deck with a live proposal site, made with the in-house AI software I built for Maruni, an interior design studio in New York.'+' The software carries a project from layout, furniture and materials to drawings, renders and the price sheet.'+' Each area has its own tab: overview, plan, renders, spec list, count by room and downloads. A tag on the plan opens that piece with its render, spec and price.',
+  lead:'For the client FLEX, I replaced the usual PDF deck with a live proposal site, made with the in-house AI software I built for Maruni, an interior design studio in New York.'+' The software carries a project from layout, furniture and materials to drawings, renders and the price sheet.'+' Each area has its own tab: overview, plan, renders, spec list, count by room and downloads. A tag on the plan opens that piece with its render, spec and price.',
   lead2:'Across projects, a month of work now takes three days to a week, human review included. This proposal, normally more than a month of work, was done in one week. Maruni agreed to work this way from next year, and I am now turning it into a workflow the studio can run without me.',
-  credits:'In-house software and proposal site: Yoshiaki Kanasashi<br>Software, site and render prompts by Claude<br>Renders: 1F in Gendo, 2F in Enscape enhanced with ComfyUI<br>Client: FLEX Iron Horse · Maruni & Company, December 2026<br>Prices hidden for this portfolio',
+  credits:'In-house software and proposal site: Yoshiaki Kanasashi<br>Software, site and render prompts by Claude<br>Renders: 1F in Gendo, 2F in Enscape enhanced with ComfyUI<br>Client: FLEX · Maruni & Company, December 2026<br>Prices hidden for this portfolio',
   steps:[
    ['Work','<p>Three areas, one site. The client reads the space, the budget and every item in one place, and every number stays tied to a piece on the plan.</p>',
      [['flex-site','Overview: render, budget by category, scope.','w'],['flex-plan','Plan: every tag opens its spec and render.'],['flex-specs','Spec list: size, finish, lead time per item.']]],
@@ -139,7 +139,7 @@ const P = [
 const X={
  'taste-of-salt':{y:'2026',tools:'Runway, Nano Banana 3, HappyWan, Claude',flow:[['Story','Yoshi'],['Prompts','Claude',1],['Stills','Nano Banana 3'],['Motion','HappyWan'],['Voice','Eleven v4'],['Edit','Premiere']]},
  'shiro':{y:'2026',tools:'Claude',flow:[['Idea','Yoshi'],['Tools','Claude',1],['Model',''],['Drawing set',''],['Quote',''],['Workshop','']]},
- 'flex-iron-horse':{y:'2026',tools:'Claude, Gendo, Enscape, ComfyUI',flow:[['Design','Yoshi'],['Software','Claude',1],['Layout + FF&E',''],['Renders','Gendo / ComfyUI'],['Price sheet',''],['Proposal site','']]},
+ 'interior-design-package':{y:'2026',tools:'Claude, Gendo, Enscape, ComfyUI',flow:[['Design','Yoshi'],['Software','Claude',1],['Layout + FF&E',''],['Renders','Gendo / ComfyUI'],['Price sheet',''],['Proposal site','']]},
  'mcnai-issue-05':{y:'2025',tools:'Print, JP/EN',flow:[['Interviews',''],['Edit','Yoshi'],['Art direction','Yoshi'],['Print','JP / EN']]},
  'sky-high-farm':{y:'2025',tools:'Print, event',flow:[['Interview','MCNAI'],['Special edition','Grounded'],['Talk','DSM Ginza']]},
  'posters':{y:'2024–26',tools:'Midjourney',flow:[['Images','Midjourney'],['Composition','Yoshi'],['Type','by hand']]}
