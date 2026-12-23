@@ -612,7 +612,7 @@ html.sky-d #map{background-color:#191A14;background-image:url(../img/map-sky-d.j
 #map .jp{position:absolute;left:calc(100% - 19*var(--mf) - 870*var(--mu));top:calc(50% - 450*var(--mu));width:calc(1440*var(--mu));height:calc(900*var(--mu))}
 #map .jp img{position:absolute;max-width:none}   
 #map .tally{position:absolute;z-index:2;left:calc(100% - 19*var(--mf));right:16px;bottom:34px;margin:0;font:400 11px/15.4px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#E9E0CE} #map .tally span{display:block}
-#map .tally a{color:inherit;text-decoration:none;transition:color .35s ease} #map .tally a:focus-visible{outline:1px solid currentColor;outline-offset:4px} @media (hover:hover){#map .tally a:hover{color:var(--hot)}}
+#map .tally a{color:inherit;text-decoration:none;transition:color .35s ease} #map .tally a:focus-visible{outline:1px solid currentColor;outline-offset:4px} @media (hover:hover){#map .tally a:hover{color:var(--hotn)}}
 #map svg.wd{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #map svg.sm{display:none}
 #map .ky{position:absolute;z-index:2;left:15px;bottom:26px;margin:0;font:400 11px/15.4px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#E9E0CE} #map .ky span{display:flex;align-items:center;gap:10px} #map .ky span+span{margin-top:6.6px} #map .ky svg{flex:none;width:10px;height:10px;overflow:visible;color:#FFFCF4}
@@ -622,10 +622,10 @@ html.sky-d #map{background-color:#191A14;background-image:url(../img/map-sky-d.j
 #map .gl{opacity:0;color:var(--hot);transition:opacity .45s ease;pointer-events:none}
 #map .dt{transform-box:view-box;transition:fill .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
 #map .nm,#map .ln{transition:fill .35s ease,stroke .35s ease,opacity .35s ease}
-html{--hot:#FFC46B} html.sky-a{--hot:#FFD982}
-#map a:focus-visible .gl{opacity:1} #map a:is(:focus-visible,:active) .ln{stroke:var(--hot);opacity:1} #map a:focus-visible :is(.dt,.nm){fill:var(--hot)} #map a:focus-visible .dt{transform:scale(1.5)}
-@media (hover:hover){#map a:hover .gl{opacity:1} #map a:hover .ln{stroke:var(--hot);opacity:1} #map a:hover :is(.dt,.nm){fill:var(--hot)} #map a:hover .dt{transform:scale(1.5)}}
-#map a:active :is(.dt,.nm){fill:var(--hot)}
+html{--hot:#B3352B;--hotn:#E24A3C}   
+#map a:focus-visible .gl{opacity:1} #map a:is(:focus-visible,:active) .ln{stroke:var(--hotn);opacity:1} #map a:focus-visible .dt{fill:var(--hot)} #map a:focus-visible .nm{fill:var(--hotn)} #map a:focus-visible .dt{transform:scale(1.5)}
+@media (hover:hover){#map a:hover .gl{opacity:1} #map a:hover .ln{stroke:var(--hotn);opacity:1} #map a:hover .dt{fill:var(--hot)} #map a:hover .nm{fill:var(--hotn)} #map a:hover .dt{transform:scale(1.5)}}
+#map a:active .dt{fill:var(--hot)} #map a:active .nm{fill:var(--hotn)}
 @media (max-width:700px),(max-aspect-ratio:1/1){
   #map{--room:calc(176px + 6svh)}
   #map .jp{left:50%;top:calc(50% - var(--room)/2 + 24px);transform:translate(-50%,-50%);height:auto;width:min(100%,calc((max(100svh,560px) - var(--room))*.8118));aspect-ratio:690/850}
