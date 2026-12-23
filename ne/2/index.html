@@ -627,8 +627,8 @@ html{--hot:#FFC46B} html.sky-a{--hot:#FFD982}
 @media (hover:hover){#map a:hover .gl{opacity:1} #map a:hover .ln{stroke:var(--hot);opacity:1} #map a:hover :is(.dt,.nm){fill:var(--hot)} #map a:hover .dt{transform:scale(1.5)}}
 #map a:active :is(.dt,.nm){fill:var(--hot)}
 @media (max-width:700px),(max-aspect-ratio:1/1){
-  #map{--room:176px}
-  #map .jp{left:50%;top:calc(50% - var(--room)/2 + 6px);transform:translate(-50%,-50%);height:auto;width:min(100%,calc((max(100svh,560px) - var(--room))*.8118));aspect-ratio:690/850}
+  #map{--room:calc(176px + 6svh)}
+  #map .jp{left:50%;top:calc(50% - var(--room)/2 + 24px);transform:translate(-50%,-50%);height:auto;width:min(100%,calc((max(100svh,560px) - var(--room))*.8118));aspect-ratio:690/850}
   #map svg.wd{display:none}
   #map svg.sm{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 }
@@ -701,8 +701,8 @@ html.o4:not(.o5) #contact footer{flex-direction:row;align-items:flex-end;justify
   html #touch .back{right:var(--gx,1.111vw);top:calc(var(--gx,1.111vw) + 1.493vw - 6px)} html #touch .side{padding-bottom:12.5px} html #touch .send{padding-bottom:5px}
   .place .arw.pv{padding-left:var(--gx)} .place .arw.nx{padding-right:var(--gx)}
   .place .theme{top:calc(var(--gx) + 1.493vw - .5px)} .place .stand{top:calc(var(--gx) + 1.493vw + 27.5px)}
-  .place .facts{bottom:calc(var(--gx) - 4.4px)} .place .cap{bottom:calc(var(--gx) - 3.6px)} .place .cap h2:last-child{margin-bottom:-1.7px}
-  #map .ky{left:var(--gx);bottom:calc(var(--gx) - 3px)} #map .tally{right:var(--gx);bottom:calc(var(--gx) - 3px)}
+  .place .facts{bottom:calc(var(--gx) + 7.6px)} .place .cap{bottom:calc(var(--gx) + 8.4px)} .place .cap h2:last-child{margin-bottom:-1.7px}
+  #map{--mb:calc(min(50% - 370*var(--mu),17svh) - 3px)} #map .ky{left:var(--gx);bottom:var(--mb)} #map .tally{right:var(--gx);bottom:var(--mb)}   
   #about .follow{left:calc(var(--gx) - 1px)} #about .follow,#about .mailto{top:calc(var(--gx) - 4.3px)}
   html.o4:not(.o5) #contact footer{bottom:var(--gx)} html.o4:not(.o5) #contact footer .wm{margin-left:4.306vw}
   html:not(.txb) #brand{--f:min(calc((100vw - 2*var(--gx))/22.15),calc((100svh - var(--strip))/9.8));padding-left:calc(var(--gx) - 1px);padding-right:0}   
@@ -714,16 +714,16 @@ html.o4:not(.o5) #contact footer{flex-direction:row;align-items:flex-end;justify
   html.o4:not(.o5) #field h2{transform:translateX(calc(var(--gx) - .63vw))}
 }
 #field figcaption>span:last-child{transform:translateY(1.3px)}
-@media (min-width:701px) and (max-width:1100px){.place .cap{bottom:calc(var(--gx) + 108px)}}
+@media (min-width:701px) and (max-width:1100px){.place .cap{bottom:calc(var(--gx) + 120px)}}
 html.o4:not(.o5) #contact footer small{margin-bottom:-3.4px}
 #treemark.over.wht{opacity:0}   
 @media (max-width:700px){
   html.o4 #kv .big4{font-size:8.45vw}
   html.o4:not(.o5) #kv .kvnav{top:8.5px} .nesw{top:48px} .nesw.min{right:8px}
-  .place .facts{bottom:12.6px} .place .cap{bottom:112px}   
+  .place .facts{bottom:24.6px} .place .cap{bottom:124px}   
   html.o4:not(.o5):not(.o6):not(.o7) #circle .apply{font-size:12px;line-height:17px;margin-top:32px} html.o4:not(.o5):not(.o6):not(.o7) #circle ul{margin-top:34px}
   html #touch .back{top:22.4px} html #touch .side{padding-bottom:20px}
-  #map .mfoot{bottom:12.8px}
+  #map .mfoot{bottom:7.5svh}
   html.o4:not(.o5) #field .head{padding-top:14px}   
   #about .follow,#about .mailto{top:11.6px}
   html.o4:not(.o5) #contact footer{bottom:16px}
