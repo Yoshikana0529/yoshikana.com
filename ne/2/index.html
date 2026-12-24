@@ -774,7 +774,7 @@ document.documentElement.classList.add('sky-'+k)})();
   <p class="big">Portal to the roots.</p>
   <img class="nebg" src="../img/ne-cover.svg" width="1082" height="684" alt="">
   <div class="nesw min" role="group" aria-label="Pale ne behind the photograph"><button type="button" aria-pressed="false">With ne</button><button type="button" aria-pressed="true">Without</button><button type="button" class="hide" aria-label="Show the buttons" title="Show"><span>Hide</span><i aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></i></button></div>
-  <div class="flick" aria-hidden="true"><img src="../img/fl/tate-1.jpg" alt=""></div>
+  <div class="flick" aria-hidden="true"><img src="../img/fl-k/tate-1.jpg" alt=""></div>
   <p class="big4">portal to the roots.</p>
   <svg class="lm" viewBox="0 0 298.62 246.36" aria-hidden="true"><use href="#pRoots" fill="currentColor"/></svg>
   <h1 class="wm" role="img" aria-label="NE JOURNEYS"></h1>
@@ -971,7 +971,7 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.o,tru
 </script>
 <script>
 (function(){var L=["tate-1.jpg", "tate-2.jpg", "tate-3.jpg", "tate-4.jpg", "tate-5.jpg", "tate-6.jpg", "tate-7.jpg", "yam-1.jpg", "yam-2.jpg", "yam-3.jpg", "yam-4.jpg", "yam-5.jpg", "yam-6.jpg", "yam-7.jpg", "yam-8.jpg", "yam-9.jpg", "yam-10.jpg", "yam-12.jpg", "yam-13.jpg", "yam-14.jpg", "yk-1.jpg", "yk-2.jpg", "yk-3.jpg", "yk-4.jpg", "yk-5.jpg", "yk-6.jpg", "yk-7.jpg", "ysh-1.jpg", "ysh-2.jpg", "ysh-3.jpg", "ysh-4.jpg", "ysh-5.jpg", "ysh-6.jpg", "ysh-7.jpg", "ysh-8.jpg", "ysh-9.jpg", "ysh-10.jpg", "ysh-11.jpg", "yx-1.jpg", "yx-2.jpg", "yx-3.jpg", "yx-4.jpg", "yx-5.jpg", "yx-6.jpg", "yx-7.jpg", "yx-8.jpg", "yx-9.jpg", "yx-10.jpg", "yx-11.jpg", "yx-12.jpg", "yx-13.jpg", "yz-1.jpg", "yz-2.jpg", "yz-3.jpg", "yz-4.jpg", "yz-5.jpg", "yz-6.jpg", "yz-7.jpg", "yz-8.jpg"],box=document.querySelector('#kv .flick'),img=box&&box.querySelector('img');if(!img)return;
-var pre=L.map(function(n){var i=new Image();i.decoding='async';i.src='../img/fl/'+n;return i}),cur=-1,t=0,on=false,held=false,
+var pre=L.map(function(n){var i=new Image();i.decoding='async';i.src='../img/fl-k/'+n;return i}),cur=-1,t=0,on=false,held=false,
 calm=matchMedia('(prefers-reduced-motion: reduce)').matches||new URLSearchParams(location.search).has('still');
 function step(){var r=[];pre.forEach(function(p,k){if(k!==cur&&p.complete&&p.naturalWidth)r.push(k)});if(!r.length)return;cur=r[Math.floor(Math.random()*r.length)];img.src=pre[cur].src}
 function run(){var c=document.documentElement.classList,go=on&&!held&&!calm&&!document.hidden&&c.contains('o4')&&!c.contains('o6')&&!c.contains('o7');if(go&&!t)t=setInterval(step,140);if(!go&&t){clearInterval(t);t=0}}
