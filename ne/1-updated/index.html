@@ -4,6 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <title>ne journeys — Option 1, updated</title>
 <meta name="claude:search" content="Website draft for ne journeys, small journeys to places in Japan and beyond, joined by referral. A cover with changing photographs, a hand-drawn map of Japan, full-screen photographs for each journey, a card that turns over, and a contact page with a form.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -823,6 +824,21 @@ html.sw #brand>*,html.sw #map .mfoot,html.sw .place .cap,html.sw .place .facts,h
 @media (min-width:701px) and (min-aspect-ratio:1001/1000){html.o4:not(.o5) #field .head{top:calc(.968vw + var(--gx))}}
 
 
+@media (max-width:700px){
+  html{scroll-snap-type:none!important} html,body{background:#fff}
+  .hold.on{height:auto} .hold.on #kv{position:relative;top:auto;margin:0} .hold.on #brand{position:relative;top:auto;margin:0}
+  #map{--e:0px} #map .mfoot{bottom:16px}
+  html.o4:not(.o5) #field{height:100svh;min-height:560px;padding-bottom:16px;box-sizing:border-box}
+  html.o4:not(.o5) #field .row{flex:1;min-height:0;grid-template-rows:repeat(3,minmax(0,1fr))} html.o4:not(.o5) #field figure{aspect-ratio:auto;height:auto;min-height:0}
+  
+  html.intro #intro{position:absolute;inset:0 0 auto 0;height:100svh}
+  .place{min-height:540px}
+}
+@media (max-width:700px) and (max-height:620px){.place .arw{top:33%}}
+@media (max-width:700px){
+}
+
+
 @media (min-width:701px) and (min-aspect-ratio:1/1){html #touch .pic{width:calc(60.416vw - var(--gx,16px))} html #touch .side{left:calc(60.416vw - var(--gx,16px));padding-left:var(--gx,16px);padding-right:var(--gx,16px)}}
 
 
@@ -1171,12 +1187,13 @@ document.querySelectorAll('.optswitch button').forEach(function(b){b.addEventLis
   var hold=document.querySelector('.hold'),brand=document.getElementById('brand');
   if(!hold||new URLSearchParams(location.search).has('still')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var W=[].slice.call(brand.querySelectorAll('h2,p')).map(function(e){return {e:e,q:0,to:0,sp:1}});   
-  var css=getComputedStyle(document.documentElement),INK=css.getPropertyValue('--ink').trim(),P=+css.getPropertyValue('--pale'),TIME=.3,turn=-1,raf=0,last=0;                         
+  var css=getComputedStyle(document.documentElement),INK=css.getPropertyValue('--ink').trim(),P=+css.getPropertyValue('--pale'),TIME=.3,since=0,turn=-1,raf=0,last=0;                         
   hold.classList.add('on');
   function whose(){
     var strip=parseFloat(getComputedStyle(brand).scrollMarginTop)||0,r=hold.getBoundingClientRect(),kv=document.getElementById('kv').offsetHeight;
     var gone=strip-kv-r.top,walk=r.height-kv-brand.offsetHeight,p=gone/walk,a=.02;    
-    if(gone<-innerHeight*(turn<0?.34:.4))return -1;
+    if(gone<-innerHeight*(turn<0?.34:.4)){since=0;return -1}
+    if(innerWidth<=700){if(!since){since=performance.now();[700,1400].forEach(function(t){setTimeout(look,t+30)})}return Math.min(2,Math.floor((performance.now()-since)/700))}
     return p<(turn<1?.32+a:.32-a)?0:p<(turn<2?.66+a:.66-a)?1:2;
   }
   function s(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
@@ -1188,7 +1205,7 @@ document.querySelectorAll('.optswitch button').forEach(function(b){b.addEventLis
     W.forEach(function(w){var d=w.to-w.q,m=w.sp*dt/TIME;if(Math.abs(d)<=m)w.q=w.to;else{w.q+=d<0?-m:m;busy=true}paint(w)});   
     raf=busy?requestAnimationFrame(step):0;
   }
-  function look(){var t=whose();if(t===turn)return;turn=t;W.forEach(function(w,n){w.to=n<t?2:n===t?1:0;w.sp=Math.max(1,Math.abs(w.to-w.q))});if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
+  function look(){var t=whose();if(t===turn)return;turn=t;W.forEach(function(w,n){w.to=innerWidth<=700?(n<=t?1:0):n<t?2:n===t?1:0;w.sp=Math.max(1,Math.abs(w.to-w.q))});if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
   W.forEach(paint);brand._ink=W;
   addEventListener('scroll',look,{passive:true});addEventListener('resize',look);look();
 })();
@@ -1420,7 +1437,31 @@ function wake(){if(!raf)raf=requestAnimationFrame(look)}
 addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);addEventListener('load',wake);if(document.fonts)document.fonts.ready.then(wake);
 
 if(d.classList.contains('ja'))put('ja');
-look()})();
+look();
+
+var brand=document.getElementById('brand'),pages=[kv,brand].concat(secs.filter(function(s){return s!==brand&&s.id!=='contact'})),aim=null,run=0,tc=null,idle=0,intro=document.getElementById('intro');
+function phone(){return innerWidth<=700&&matchMedia('(hover:none),(pointer:coarse)').matches}
+function busy(){return d.classList.contains('touch')||d.classList.contains('intro')||d.classList.contains('menu-open')||(window.visualViewport&&visualViewport.scale>1.05)}
+function stops(){var H=innerHeight,max=d.scrollHeight-H,a=[];pages.forEach(function(s){var r=s.getBoundingClientRect(),t=Math.max(0,Math.min(max,r.top+scrollY-(parseFloat(getComputedStyle(s).scrollMarginTop)||0))),b=Math.min(max,r.bottom+scrollY-H);
+  if(!a.length||t-a[a.length-1]>12)a.push(t);if(b-t>40)a.push(b)});return a}
+function near(a,y){var n=0;a.forEach(function(v,i){if(Math.abs(v-y)<Math.abs(a[n]-y))n=i});return n}
+function jump(y){scrollTo({top:y,left:0,behavior:'instant'})}
+function glide(to){cancelAnimationFrame(run);aim=to;var from=scrollY,t0=0,ms=calm?1:420+Math.min(1,Math.abs(to-from)/innerHeight)*260;
+  run=requestAnimationFrame(function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms);jump(from+(to-from)*(1-Math.pow(1-k,3.2)));if(k<1)run=requestAnimationFrame(f);else{run=0;aim=null}})}
+addEventListener('touchstart',function(e){if(!phone()||busy()||e.touches.length>1){tc=null;return}
+  var a=stops(),i=near(a,run?aim:scrollY);cancelAnimationFrame(run);run=0;clearTimeout(idle);
+  tc={x:e.touches[0].clientX,y:e.touches[0].clientY,t:e.timeStamp,from:scrollY,a:a,i:i,way:''}},{passive:true});
+document.addEventListener('touchmove',function(e){if(!tc)return;if(e.touches.length>1||busy()){tc=null;return}
+  var dx=e.touches[0].clientX-tc.x,dy=e.touches[0].clientY-tc.y;
+  if(!tc.way){if(Math.abs(dx)<5&&Math.abs(dy)<5){if(Math.abs(dy)>Math.abs(dx)&&!(tc.from<=0&&dy>0)&&e.cancelable)e.preventDefault();return}tc.way=Math.abs(dy)<=Math.abs(dx)?'x':tc.from<=0&&dy>0?'out':'y'}
+  if(tc.way!=='y')return;if(e.cancelable)e.preventDefault();
+  tc.dy=dy;tc.end=e.timeStamp;jump(Math.max(tc.a[Math.max(0,tc.i-1)],Math.min(tc.a[Math.min(tc.a.length-1,tc.i+1)],tc.from-dy)))},{passive:false});
+function lift(){if(!tc)return;var c=tc;tc=null;if(c.way==='x'||c.way==='out'){rest();return}
+  var n=c.i;if(c.way==='y'&&Math.abs(c.dy)>24)n=Math.max(0,Math.min(c.a.length-1,n+(c.dy<0?1:-1)));if(Math.abs(c.a[n]-scrollY)>1)glide(c.a[n]);else aim=null}
+addEventListener('touchend',lift,{passive:true});addEventListener('touchcancel',lift,{passive:true});
+function rest(){clearTimeout(idle);idle=setTimeout(function(){if(!phone()||busy()||tc||run)return;var a=stops(),y=a[near(a,scrollY)];if(Math.abs(y-scrollY)>1)glide(y)},180)}
+addEventListener('scroll',function(){if(intro&&d.classList.contains('intro'))intro.style.top=innerWidth<=700?scrollY+'px':'';if(!run&&!tc)rest()},{passive:true});
+addEventListener('resize',function(){if(!tc&&!run)rest()});if(intro&&innerWidth<=700&&scrollY)intro.style.top=scrollY+'px'})();
 </script>
 </body>
 </html>
