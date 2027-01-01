@@ -953,12 +953,12 @@ html.ja #brand .nj{display:block;height:1.55em;width:auto;fill:currentColor;over
   html.o4 .place .lead,.story .en p,.story .en p+p{text-wrap:balance}
   #morocco .stand{left:50%;right:auto;transform:translate(-50%,-50%)}
   
-  #map .mfoot{text-align:center} #map .mfoot h2{width:auto;text-wrap:balance} #map .ky{display:flex;justify-content:center;gap:24px} #map .ky span+span{margin-top:0} #map{--foot:123px} html.ja #map{--foot:109px}
+  #map .mfoot{text-align:center} #map .mfoot h2{width:auto;text-wrap:balance} #map .ky{display:flex;justify-content:center;gap:24px} #map .ky span+span{margin-top:0} #map{--foot:123px} html.ja #map{--foot:109px} #map .mfoot{bottom:42px} #map .jp{margin-top:-26px}
   
   #field figcaption{flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:8px} #field figcaption>span:last-child{transform:none} #field figure::after{inset:0;background:linear-gradient(rgba(16,14,12,0) 12%,rgba(16,14,12,.5) 62%,rgba(16,14,12,.6))}
   
   #about .follow{left:0;right:0;text-align:center} #about .mailto{left:50%;right:auto;top:87px;transform:translateX(-50%);white-space:nowrap}
-  html.o4:not(.o5) #contact footer{flex-direction:column;align-items:center;gap:11px} html.o4:not(.o5) #contact footer .wm{margin-left:37px} html.o4:not(.o5) #contact footer small{margin-bottom:-1px}
+  html.o4:not(.o5) #contact footer{flex-direction:column;align-items:center;gap:11px} html.o4:not(.o5) #contact footer .wm{margin-left:0} #treemark.off{opacity:0} #treemark.soft{transition:color 1s cubic-bezier(.4,0,.3,1),opacity .5s ease} html.o4:not(.o5) #contact footer small{margin-bottom:-1px}
   
   #touch .side{text-align:center} #touch input:not([type=checkbox]):not([type=radio]),#touch textarea{text-align:center} #touch .o,#touch .row{justify-content:center} html #touch .o small{margin-left:0} html #touch .send{justify-self:center} #touch .lead,#touch .after>span{display:block;text-wrap:balance}
 }
@@ -1327,9 +1327,9 @@ var hold=document.querySelector('.hold'),brand=document.getElementById('brand'),
 calm=!hold||matchMedia('(prefers-reduced-motion: reduce)').matches||new URLSearchParams(location.search).has('still');
 function ease(p){p=Math.max(0,Math.min(1,p));return p*p*(3-2*p)}
 var last=document.getElementById('about'),foot=document.querySelector('#contact footer .wm'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,SLOW=2.9,speed=0,falling=false,fp=0;
-function fall(){if(!last||!foot)return null;var e=document.documentElement.getBoundingClientRect().bottom,p=1-(e-innerHeight)/last.offsetHeight;fp=p;
-  if(p<=0)return null;p=Math.min(1,p);if(still)p=p<.6?0:1;var w=foot.getBoundingClientRect(),q=m.getBoundingClientRect(),H=q.height/sz*.904;
-  return [Math.pow(p,1.5)*(innerHeight-(e-(w.top+w.bottom)/2)-H/2-(q.top-dy)),1-.096*p,1,innerWidth<=700?Math.pow(p,1.5)*(w.left-8-q.width/sz*.904-(q.left-dx)):0]}
+function fall(){if(!last||!foot)return null;var e=document.documentElement.getBoundingClientRect().bottom,p=1-(e-innerHeight)/last.offsetHeight;fp=p;var sm=innerWidth<=700;m.classList.toggle('off',sm&&p>.06);
+  if(p<=0||sm)return null;p=Math.min(1,p);if(still)p=p<.6?0:1;var w=foot.getBoundingClientRect(),q=m.getBoundingClientRect(),H=q.height/sz*.904;
+  return [Math.pow(p,1.5)*(innerHeight-(e-(w.top+w.bottom)/2)-H/2-(q.top-dy)),1-.096*p,1]}
 function goal(){                                                                                                             
   var end=fall();if(end)return end;
   if(innerWidth<=700&&brand){var s0=parseFloat(getComputedStyle(brand).scrollMarginTop)||0,b0=brand.getBoundingClientRect(),q0=m.getBoundingClientRect(),B=80/(q0.width/sz),h0=q0.height/sz*B;
@@ -1352,7 +1352,7 @@ function glide(now){var t=goal(),dt=Math.min(.05,Math.max(0,(now-was)/1000)||.01
   else{
   if(Math.abs(t[0]-dy)<.15)dy=t[0];else dy+=(t[0]-dy)*k;
   if(Math.abs(t[1]-sz)<.002)sz=t[1];else sz+=(t[1]-sz)*k}
-  if(last)last.classList.toggle('here',fp>.9&&(still||dy>110));                                                                
+  if(last)last.classList.toggle('here',fp>.9&&(still||innerWidth<=700||dy>110));                                                                
   m.style.transform=dx||dy||sz!==1?'translate('+dx.toFixed(2)+'px,'+dy.toFixed(2)+'px) scale('+sz.toFixed(4)+')':'';return dx!==tx||dy!==t[0]||!falling&&sz!==t[1]}
 function step(now){raf=0;var moving=glide(now);look();if(moving)wake()}
 function wake(){if(!raf)raf=requestAnimationFrame(step)}
