@@ -1318,7 +1318,7 @@ function goal(){
   var strip=parseFloat(getComputedStyle(brand).scrollMarginTop)||0,b=brand.getBoundingClientRect(),h=hold.getBoundingClientRect(),q=m.getBoundingClientRect(),y0=q.top-dy,W=q.width/sz*BIG,H=q.height/sz*BIG;
   if(h.bottom<0||h.top>innerHeight)return [0,1];
   var g=document.createRange();g.selectNodeContents(first);var t=g.getClientRects()[0];if(!t)return [0,1];
-  var cap=t.top+t.height*.5-parseFloat(getComputedStyle(first).fontSize)*.36-b.top,off;                                      
+  var cap=t.top+t.height*.5-parseFloat(getComputedStyle(first).fontSize)*.36-b.top,off,nj=first.querySelector('.nj path'),mp=m.querySelector('path,use');if(nj&&mp)cap=nj.getBoundingClientRect().top-b.top-(mp.getBoundingClientRect().top-q.top)/sz*BIG;                                      
   if(t.left>q.left+W+16)off=cap;else if(cap>H+10)off=(cap-H)/2;else return [0,1];                                            
   var gone=strip-kv.offsetHeight-h.top,p=ease(1+gone/(innerHeight*.42));
   if(gone<=0)return [p*(strip+off-y0),1+(BIG-1)*p];
