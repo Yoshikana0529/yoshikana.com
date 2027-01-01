@@ -941,6 +941,27 @@ html.ja #brand .nj{display:block;height:1.55em;width:auto;fill:currentColor;over
 @media (max-width:700px){html.ja.txb #brand h2,html.ja.txb #brand p,html.ja.txb .hold.on #brand h2,html.ja.txb .hold.on #brand p{font-size:.74em;line-height:1.75;width:auto;max-width:22em;margin-left:auto;margin-right:auto}
   html.ja.txb #brand{gap:20px;padding-top:80px} html.ja.txb #brand h2{margin-top:0} html.ja #brand .nj{margin:0 auto 1em}
   html.ja .place .cap .theme{font-size:min(10.9vw,53px);margin:.06em 0 8px 0}}
+
+
+@media (max-width:700px){
+  
+  .place .cap,.place .story,.place .facts{text-align:center} .place .facts{left:16px;right:16px}
+  html.o4 .place .facts dl{justify-content:center;left:auto;right:auto} .place .facts dl div,.place .facts dl div:first-child,.place .facts dl div:last-child{flex:0 0 auto;padding:0 14px} .place .facts dl div:last-child{padding-right:14px}
+  .place .facts dt{margin-right:-.06em} .place .facts .more{left:50%;transform:translateX(-50%)}
+  .place.ord .facts .limit{text-align:center}
+  
+  html.o4 .place .lead,.story .en p,.story .en p+p{text-wrap:balance}
+  #morocco .stand{left:50%;right:auto;transform:translate(-50%,-50%)}
+  
+  #map .mfoot{text-align:center} #map .mfoot h2{width:auto;text-wrap:balance} #map .ky{display:flex;justify-content:center;gap:24px} #map .ky span+span{margin-top:0} #map{--foot:123px} html.ja #map{--foot:109px}
+  
+  #field figcaption{flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:8px} #field figcaption>span:last-child{transform:none} #field figure::after{inset:0;background:linear-gradient(rgba(16,14,12,0) 12%,rgba(16,14,12,.5) 62%,rgba(16,14,12,.6))}
+  
+  #about .follow{left:0;right:0;text-align:center} #about .mailto{left:50%;right:auto;top:87px;transform:translateX(-50%);white-space:nowrap}
+  html.o4:not(.o5) #contact footer{flex-direction:column;align-items:center;gap:11px} html.o4:not(.o5) #contact footer .wm{margin-left:37px} html.o4:not(.o5) #contact footer small{margin-bottom:-1px}
+  
+  #touch .side{text-align:center} #touch input:not([type=checkbox]):not([type=radio]),#touch textarea{text-align:center} #touch .o,#touch .row{justify-content:center} html #touch .o small{margin-left:0} html #touch .send{justify-self:center} #touch .lead,#touch .after>span{display:block;text-wrap:balance}
+}
 </style>
 </head>
 <body>
@@ -1308,7 +1329,7 @@ function ease(p){p=Math.max(0,Math.min(1,p));return p*p*(3-2*p)}
 var last=document.getElementById('about'),foot=document.querySelector('#contact footer .wm'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,SLOW=2.9,speed=0,falling=false,fp=0;
 function fall(){if(!last||!foot)return null;var e=document.documentElement.getBoundingClientRect().bottom,p=1-(e-innerHeight)/last.offsetHeight;fp=p;
   if(p<=0)return null;p=Math.min(1,p);if(still)p=p<.6?0:1;var w=foot.getBoundingClientRect(),q=m.getBoundingClientRect(),H=q.height/sz*.904;
-  return [Math.pow(p,1.5)*(innerHeight-(e-(w.top+w.bottom)/2)-H/2-(q.top-dy)),1-.096*p,1]}
+  return [Math.pow(p,1.5)*(innerHeight-(e-(w.top+w.bottom)/2)-H/2-(q.top-dy)),1-.096*p,1,innerWidth<=700?Math.pow(p,1.5)*(w.left-8-q.width/sz*.904-(q.left-dx)):0]}
 function goal(){                                                                                                             
   var end=fall();if(end)return end;
   if(innerWidth<=700&&brand){var s0=parseFloat(getComputedStyle(brand).scrollMarginTop)||0,b0=brand.getBoundingClientRect(),q0=m.getBoundingClientRect(),B=80/(q0.width/sz),h0=q0.height/sz*B;
@@ -1504,7 +1525,7 @@ function look(){raf=0;
   if(cover){c='';var r=ct.getBoundingClientRect();if(r.bottom>0){x=-(innerWidth-r.left-parseFloat(getComputedStyle(box).right)+(small?18:26));y=(r.top+r.bottom)/2-k.top-top}}
   else for(var i=0;i<secs.length;i++){var s=secs[i],b=s.getBoundingClientRect();if(top<b.top||top>=b.bottom)continue;
     c=s.id==='brand'?(SKY==='b'?'brown':SKY==='c'?'white':'light'):s.id==='map'?(SKY==='b'?'brown':'light'):s.id==='field'?'':'light';break}
-  if(ab.top<innerHeight*.5)y=small?30:33;
+  if(ab.top<innerHeight*.5&&!small)y=33;
   ['light','white','brown'].forEach(function(n){box.classList.toggle(n,n===c)});
   box.style.transform=x||y?'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)':'';
   box.classList.toggle('cover',cover);mu.style.transform=cover?'':'translateX('+lw+'px)';
