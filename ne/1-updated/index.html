@@ -1021,6 +1021,13 @@ html.ja #field figcaption>span:last-child{display:none}
 
 html.ja .story .jp{font-family:"ne-news","tot-shizukasmudgemin-stdn","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:400;font-feature-settings:"palt" 0}
 @media (min-width:701px){html.ja .story .jp,html.ja .story .jp p:first-child{letter-spacing:.04em} html.ja .story .jp{width:calc(var(--fs)*33.98)}}
+
+
+@media (max-width:700px){
+  html.ja .place .cap .lead{font-size:clamp(12px,calc((100vw - 32px)/27),14.5px);line-height:1.62;text-wrap:wrap} html.ja .place .cap .lead .ln{display:block;text-wrap:balance}
+  html.ja #yaizu .cap .lead .ln,html.ja #yellowknife .cap .lead .ln{display:inline;text-wrap:inherit} html.ja .place .cap .det{font-size:14.5px;line-height:22px}
+  html.o4:not(.ja) .place .cap .lead{font-size:clamp(11.5px,calc((100vw - 32px)/28.25),14px);line-height:1.48;letter-spacing:0} html:not(.ja) .place .cap .det{font-size:13px;line-height:19px}
+}
 </style>
 </head>
 <body>
