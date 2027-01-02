@@ -1464,7 +1464,7 @@ x.addEventListener('click',function(){var m=w.classList.toggle('min');x.setAttri
 </script>
 <script>
 (function(){var A=document.getElementById('about');if(!A)return;var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,on=false,hint=0;
-var back=document.createElement('div');back.className='cardback';back.setAttribute('aria-hidden','true');back.innerHTML='<img src="../img/card-note-ippi.webp" alt="" width="1706" height="866">';A.appendChild(back);
+var back=document.createElement('div');back.className='cardback';back.setAttribute('aria-hidden','true');back.innerHTML='<img src="../img/card-note-press.webp" alt="" width="1706" height="866">';A.appendChild(back);
 var turn=document.createElement('button');turn.type='button';turn.className='turn';turn.setAttribute('aria-label','Turn the card over');turn.setAttribute('aria-pressed','false');A.appendChild(turn);A.classList.add('cardend');
 function face(){return [].filter.call(A.querySelectorAll('.card,.in'),function(e){return e.offsetWidth>20})[0]}
 function fit(){var f=face();if(!f)return;[back,turn].forEach(function(e){e.style.left=f.offsetLeft+'px';e.style.top=f.offsetTop+'px';e.style.width=f.offsetWidth+'px';e.style.height=f.offsetHeight+'px'})}
