@@ -1402,7 +1402,7 @@ function goal(){
   var gone=strip-kv.offsetHeight-h.top,p=ease(1+gone/(innerHeight*.42));
   if(gone<=0)return [p*(strip+off-y0),1+(BIG-1)*p];
   return [Math.max(0,b.top+off-y0),1+(BIG-1)*(1-ease((strip-b.top)/(innerHeight*(innerWidth>700?.42:.2))))]}
-function glide(now){var t=goal(),dt=Math.min(.05,Math.max(0,(now-was)/1000)||.016),k=1-Math.exp(-dt/.09),tx=t[3]||0;was=now;if(Math.abs(tx-dx)<.15)dx=tx;else dx+=(tx-dx)*k;
+function glide(now){if(!m.offsetWidth)return false;var t=goal(),dt=Math.min(.05,Math.max(0,(now-was)/1000)||.016),k=1-Math.exp(-dt/.09),tx=t[3]||0;was=now;if(Math.abs(tx-dx)<.15)dx=tx;else dx+=(tx-dx)*k;
   if(t[2]&&!still)falling=true;
   if(falling){var w=t[0]>dy?SLOW:t[2]?6:10,d=dy-t[0],u=(speed+w*d)*dt,x=Math.exp(-w*dt);dy=t[0]+(d+u)*x;speed=(speed-w*u)*x;                    
     if(Math.abs(t[0]-dy)<.15&&Math.abs(speed)<3){dy=t[0];speed=0;if(!t[2])falling=false}
