@@ -882,7 +882,9 @@ html.sw #brand>*,html.sw #map .mfoot,html.sw .place .cap,html.sw .place .facts,h
 @media (min-width:701px) and (min-aspect-ratio:1/1){#touch{--tg:clamp(28px,3.6vw,72px)} html #touch .pic{width:50vw} html #touch .side{left:50vw;padding-left:var(--tg);padding-right:var(--tg)} html #touch .back{right:var(--tg)}}
 
 
-html.ja{--title:"Arconte","Forum","tot-shizukasmudgemin-stdn","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;--mono:"General Grotesque Mono Test","General Grotesque Mono","DM Mono","tot-shizukasmudgemin-stdn","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;line-break:strict}
+html.ja{--title:"tot-shizukasmudgemin-stdn","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;--mono:var(--title);line-break:strict}
+
+html.ja #kv,html.ja #field h2,html.ja #about,html.ja #circle .apply,html.ja #contact,html.ja #touch h1,html.ja #tools{--title:"Arconte","Forum","tot-shizukasmudgemin-stdn","Shippori Mincho B1",serif;--mono:"General Grotesque Mono Test","General Grotesque Mono","DM Mono","tot-shizukasmudgemin-stdn","Shippori Mincho B1",serif}
 html.ja .jp-t,html.ja #brand h2,html.ja #brand p,html.ja #map .mfoot h2,html.ja #circle blockquote{font-feature-settings:"palt" 0}
 
 html.ja.txb #brand h2,html.ja.txb #brand p,html.ja.txb .hold.on #brand h2,html.ja.txb .hold.on #brand p{font-size:.885em;line-height:1.66;letter-spacing:-.03em;width:21.4em;margin-left:calc(100% - 21.47em)}
@@ -970,7 +972,7 @@ html.ja #brand .nj{display:block;height:1.55em;width:auto;fill:currentColor;over
 @media (min-width:701px){html.ja #map .mfoot h2{white-space:nowrap;max-width:none}}
 
 html.ja .place .cap .theme{font-size:clamp(36px,4.3vw,74px);margin:.1em 0 16px 0} .place .theme .eno{display:block;width:calc(var(--w)*.78);height:auto;margin:.3em 0 0;overflow:visible;fill:#4A93BD}   
-html.ja .u{margin-left:.14em} html.ja .place .limit{letter-spacing:.02em}
+html.ja .u{margin-left:.06em} html.ja .cm{margin:0 .02em 0 0} html.ja .place .limit{letter-spacing:.02em}
 @media (max-width:700px){
   .story .en{left:16px;right:16px;--sf:min(5.6vw,3.3svh);text-wrap:balance} .story .en p+p{font-size:min(3.05vw,1.74svh);line-height:1.42;letter-spacing:-.01em;text-wrap:balance} .story .en br{display:none} .story .ln{text-wrap:balance} .story .en p:first-child+p{margin-top:2.2em} .story .en p+p{margin-top:1em}
   .story .jp{left:12px;right:12px;white-space:normal;font-size:min(3.45vw,1.96svh);line-height:1.5;letter-spacing:0} .story .jp p:first-child{font-size:1.5em} .story .jp p+p{margin-top:.95em} .story .jp p:first-child+p{margin-top:1.9em}
@@ -1013,6 +1015,9 @@ html.ja .u{margin-left:.14em} html.ja .place .limit{letter-spacing:.02em}
  
  html #touch .lead{font-size:14px;line-height:20px} html.ja #touch .lead{font-size:17px;line-height:25px} html #touch .f>label,html #touch legend{font-size:12.5px} html.ja #touch .f>label,html.ja #touch legend{font-size:13.8px;line-height:18px} html #touch .after{font-size:13.8px;line-height:20px} html #touch .o small{font-size:12.5px}
 }
+
+#treemark{aspect-ratio:298.62/246.36}
+#treemark svg{position:absolute;left:-8.037%;top:-9.742%;width:116.074%;height:119.484%;display:block;overflow:visible}
 </style>
 </head>
 <body>
@@ -1352,7 +1357,7 @@ document.querySelectorAll('.optswitch button').forEach(function(b){b.addEventLis
   addEventListener('scroll',look,{passive:true});addEventListener('resize',look);look();
 })();
 </script>
-<svg id="treemark" viewBox="0 0 298.62 246.36" aria-hidden="true"><use href="#pRoots" fill="currentColor"/></svg>
+<div id="treemark" aria-hidden="true"><svg viewBox="-24 -24 346.62 294.36"><use href="#pRoots" fill="currentColor"/></svg></div>
 <script>
 (function(){var m=document.getElementById('treemark');if(!m)return;var T={"brand":["ddddddddddddddd","ddddddddddddddd"],"field":["dddlllllllllldd","ddllllllllddlll"],"circle":["lllllllllllllll","lllllllllllllll"],"about":["lllllllllllllll","lllllllllllllll"],"contact":["lllllllllllllll","lllllllllllllll"],"brand-a":["iiiiiiiiiiiiidd","iiiiiiiiiiiiiii"],"brand-c":["iiiiiiiiiiiiiii","iiiiiiiiiiiiiii"],"brand-d":["iiiiiiiiiiiiiii","iiiiiiiiiiiiiii"]};
 var kv=document.getElementById('kv'),flick=document.querySelector('#kv .flick'),secs=[].slice.call(document.querySelectorAll('#brand,body>section')),
@@ -1376,7 +1381,7 @@ function ink(b){var y=(b.top+b.bottom)/2,x=(b.left+b.right)/2,small=innerWidth<=
   return null}
 function look(){var b=m.getBoundingClientRect(),i=ink(b);over=onWords(b);m.classList.toggle('over',over);var fr=document.getElementById('field').getBoundingClientRect();m.classList.toggle('wht',b.top<fr.bottom&&b.bottom>fr.top);
   if(i!==null){m.classList.toggle('light',i==='light');m.classList.toggle('white',i==='white');m.classList.toggle('brown',i==='brown')}}
-var hold=document.querySelector('.hold'),brand=document.getElementById('brand'),first=brand&&brand.querySelector('h2'),dy=0,dx=0,sz=1,was=0,BIG=1.634,
+var hold=document.querySelector('.hold'),brand=document.getElementById('brand'),first=brand&&brand.querySelector('h2'),dy=0,dx=0,sz=1,w0=0,vw=0,was=0,BIG=1.634,
 calm=!hold||matchMedia('(prefers-reduced-motion: reduce)').matches||new URLSearchParams(location.search).has('still');
 function ease(p){p=Math.max(0,Math.min(1,p));return p*p*(3-2*p)}
 var last=document.getElementById('about'),foot=document.querySelector('#contact footer .wm'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,SLOW=2.9,speed=0,falling=false,fp=0;
@@ -1406,7 +1411,8 @@ function glide(now){var t=goal(),dt=Math.min(.05,Math.max(0,(now-was)/1000)||.01
   if(Math.abs(t[0]-dy)<.15)dy=t[0];else dy+=(t[0]-dy)*k;
   if(Math.abs(t[1]-sz)<.002)sz=t[1];else sz+=(t[1]-sz)*k}
   if(last)last.classList.toggle('here',fp>.9&&(still||innerWidth<=700||dy>110));                                                                
-  m.style.transform=dx||dy||sz!==1?'translate('+dx.toFixed(2)+'px,'+dy.toFixed(2)+'px) scale('+sz.toFixed(4)+')':'';return dx!==tx||dy!==t[0]||!falling&&sz!==t[1]}
+  var go=dx!==tx||dy!==t[0]||!falling&&sz!==t[1],top;if(vw!==innerWidth){var ow=m.style.width,ot=m.style.transform;m.style.width=m.style.transform='';w0=m.getBoundingClientRect().width;m.style.width=ow;m.style.transform=ot;vw=innerWidth}
+  top=go?Math.max(1,innerWidth<=700?80/w0:BIG):sz;m.style.width=top===1?'':(w0*top).toFixed(2)+'px';m.style.transform=dx||dy||sz!==top?'translate('+dx.toFixed(2)+'px,'+dy.toFixed(2)+'px) scale('+(sz/top).toFixed(4)+')':'';return go}
 function step(now){raf=0;var moving=glide(now);look();if(moving)wake()}
 function wake(){if(!raf)raf=requestAnimationFrame(step)}
 addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);addEventListener('load',wake);
@@ -1538,7 +1544,7 @@ JA.forEach(function(r){[].forEach.call(document.querySelectorAll(r[0]),function(
 var PH=[['t-base','City, country','国・都市'],['t-when','Month, year','年・月']];
 var jaf=null;function font(){if(document.getElementById('jaf'))return jaf;var l=document.createElement('link');l.id='jaf';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1&display=swap';document.head.appendChild(l);return jaf=new Promise(function(r){l.onload=l.onerror=r})}
 var KIT='https://use.typekit.net/pyk6vkn.js',kitp=null;
-function kit(){if(kitp)return kitp;var b=document.createElement('div');b.id='jag';b.setAttribute('aria-hidden','true');b.innerHTML='すとにのみめらりイオカツトルレ一住先千年度循恵旅日暮民清環祈食<i>012345678–、。々「」あいうえおかがきぎくぐけこごさざしじすずせそぞただちっつてでとどなにねのはばひびぶへべぼまみむめもやゆょよらりるれわをんアィイエオカガキグコサジスズセダチッツテデトドナニネハフブプボミムメモャラリルレロン・ー一丁万三上下世並中久乗事互井亜人今介代以仰会伝住佐作使供係保信借働先光児入全共典再写出分切利制刻削前創力動匂化北千卓南参受口古台史司各合名向吹味呼和喜営噴四回囲国土在地型域場境士変夏多夜大太奈奥女子字存季学安完定実宴宿富寧小尻尽尾屋山岐岡岩岳島崇川巡希帯帰干年幾広底度強彩影後循微性恵感成戸戻所手折抱持指描揚政教数文料新方旅既日旬星春時普暮更曼最月有望朝期木本杉東染栄根森極楽構横樹機欠歌歩歴死残段民気水汁江決沖河治注津流浄浜浮海深清渡温港湖湾漁漂潟潤火炊然焼煙煮熱燻物狩獄獲王現球琉環生田男町界畑畔異白的皆目県真眠瞬知砂硫礼祀祈祝神祭福私秋空立節米粒精紀約細紹組結絡絶継緒編縄羅習者聖肥育背脈腹自至興船良色花芽英草荼菜落蒸薪薬行街表西覆見親解言訪話詳語読諸谷豊豪走起超越足跡農込迎返追送通連進運道還部都酒醸里重野金釣長閉間関降限陽隠集雨雪雲霊静面頂顔願風飛食飯餅首香馳駿魚鰹鳥鳴鹿黄齢：</i>';document.body.appendChild(b);
+function kit(){if(kitp)return kitp;var b=document.createElement('div');b.id='jag';b.setAttribute('aria-hidden','true');b.innerHTML='すとにのみめらりイオカツトルレ一住先千年度循恵旅日暮民清環祈食<i>ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789–—/,.@+-:012345678–、。々「」あいうえおかがきぎくぐけこごさざしじすずせそぞただちっつてでとどなにねのはばひびぶへべぼまみむめもやゆょよらりるれわをんアィイエオカガキグコサジスズセダチッツテデトドナニネハフブプボミムメモャラリルレロン・ー一丁万三上下世並中久乗事互井亜人今介代以仰会伝住佐作使供係保信借働先光児入全共典再写出分切利制刻削前創力動匂化北千卓南参受口古台史司各合名向吹味呼和喜営噴四回囲国土在地型域場境士変夏多夜大太奈奥女子字存季学安完定実宴宿富寧小尻尽尾屋山岐岡岩岳島崇川巡希帯帰干年幾広底度強彩影後循微性恵感成戸戻所手折抱持指描揚政教数文料新方旅既日旬星春時普暮更曼最月有望朝期木本杉東染栄根森極楽構横樹機欠歌歩歴死残段民気水汁江決沖河治注津流浄浜浮海深清渡温港湖湾漁漂潟潤火炊然焼煙煮熱燻物狩獄獲王現球琉環生田男町界畑畔異白的皆目県真眠瞬知砂硫礼祀祈祝神祭福私秋空立節米粒精紀約細紹組結絡絶継緒編縄羅習者聖肥育背脈腹自至興船良色花芽英草荼菜落蒸薪薬行街表西覆見親解言訪話詳語読諸谷豊豪走起超越足跡農込迎返追送通連進運道還部都酒醸里重野金釣長閉間関降限陽隠集雨雪雲霊静面頂顔願風飛食飯餅首香馳駿魚鰹鳥鳴鹿黄齢：</i>';document.body.appendChild(b);
   return kitp=new Promise(function(r){var s=document.createElement('script');s.src=KIT;s.async=true;s.onerror=r;s.onload=function(){try{Typekit.load({async:true,classes:false,active:r,inactive:r})}catch(e){r()}};document.head.appendChild(s)})}
 function put(v){
   var at=null;[].some.call(document.querySelectorAll('#kv,#brand,body>section'),function(s){var r=s.getBoundingClientRect();if(r.bottom>innerHeight*.4){at=[s,r.top];return true}});
