@@ -1018,6 +1018,9 @@ html.ja .u{margin-left:.06em} html.ja .cm{margin:0 .02em 0 0} html.ja .place .li
 #treemark svg{position:absolute;left:-8.037%;top:-9.742%;width:116.074%;height:119.484%;display:block;overflow:visible}
 
 html.ja #field figcaption>span:last-child{display:none}
+
+html.ja .story .jp{font-family:"ne-news","tot-shizukasmudgemin-stdn","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:400;font-feature-settings:"palt" 0}
+@media (min-width:701px){html.ja .story .jp,html.ja .story .jp p:first-child{letter-spacing:.04em} html.ja .story .jp{width:calc(var(--fs)*33.98)}}
 </style>
 </head>
 <body>
@@ -1546,6 +1549,9 @@ var jaf=null;function font(){if(document.getElementById('jaf'))return jaf;var l=
 var KIT='https://use.typekit.net/pyk6vkn.js',kitp=null;
 function kit(){if(kitp)return kitp;var b=document.createElement('div');b.id='jag';b.setAttribute('aria-hidden','true');b.innerHTML='すとにのみめらりイオカツトルレ一住先千年度循恵旅日暮民清環祈食<i>ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789–—/,.@+-:012345678–、。々「」あいうえおかがきぎくぐけこごさざしじすずせそぞただちっつてでとどなにねのはばひびぶへべぼまみむめもやゆょよらりるれわをんアィイエオカガキグコサジスズセダチッツテデトドナニネハフブプボミムメモャラリルレロン・ー一丁万三上下世並中久乗事互井亜人今介代以仰会伝住佐作使供係保信借働先光児入全共典再写出分切利制刻削前創力動匂化北千卓南参受口古台史司各合名向吹味呼和喜営噴四回囲国土在地型域場境士変夏多夜大太奈奥女子字存季学安完定実宴宿富寧小尻尽尾屋山岐岡岩岳島崇川巡希帯帰干年幾広底度強彩影後循微性恵感成戸戻所手折抱持指描揚政教数文料新方旅既日旬星春時普暮更曼最月有望朝期木本杉東染栄根森極楽構横樹機欠歌歩歴死残段民気水汁江決沖河治注津流浄浜浮海深清渡温港湖湾漁漂潟潤火炊然焼煙煮熱燻物狩獄獲王現球琉環生田男町界畑畔異白的皆目県真眠瞬知砂硫礼祀祈祝神祭福私秋空立節米粒精紀約細紹組結絡絶継緒編縄羅習者聖肥育背脈腹自至興船良色花芽英草荼菜落蒸薪薬行街表西覆見親解言訪話詳語読諸谷豊豪走起超越足跡農込迎返追送通連進運道還部都酒醸里重野金釣長閉間関降限陽隠集雨雪雲霊静面頂顔願風飛食飯餅首香馳駿魚鰹鳥鳴鹿黄齢：</i>';document.body.appendChild(b);
   return kitp=new Promise(function(r){var s=document.createElement('script');s.src=KIT;s.async=true;s.onerror=r;s.onload=function(){try{Typekit.load({async:true,classes:false,active:r,inactive:r})}catch(e){r()}};document.head.appendChild(s)})}
+var NEWS='https://webfont.fontplus.jp/accessor/script/fontplus.js?X3I3WOkND64%3D&box=s2rbzhOXiC8%3D&aa=1&ab=2',newsp=null;
+function news(){if(newsp||!/\/1-jpn(?=\/|$)/.test(location.pathname))return;newsp=1;var t={},s=document.createElement('script');[].forEach.call(document.querySelectorAll('.story .jp'),function(e){e.textContent.replace(/\S/g,function(c){t[c]=1})});
+  s.src=NEWS;s.async=true;s.onload=function(){try{FONTPLUS.async();FONTPLUS.load([{fontname:'MotoyaNewsMStd-W2',nickname:'ne-news',text:Object.keys(t).join('')}],function(){})}catch(e){}};document.head.appendChild(s)}
 function put(v){
   var at=null;[].some.call(document.querySelectorAll('#kv,#brand,body>section'),function(s){var r=s.getBoundingClientRect();if(r.bottom>innerHeight*.4){at=[s,r.top];return true}});
   now=v;d.lang=v;d.classList.toggle('ja',v==='ja');
@@ -1554,7 +1560,7 @@ function put(v){
   [].forEach.call(document.querySelectorAll('.det span'),function(e){e.textContent=v==='ja'?'詳細':'Detail'});[].forEach.call(document.querySelectorAll('.more .r'),function(e){e.textContent=v==='ja'?'この旅について':'Read the journey'});[].forEach.call(document.querySelectorAll('.more .c'),function(e){e.textContent=v==='ja'?'閉じる':'Close'});
   if(at&&at[0].id!=='kv'&&at[0].id!=='brand')scrollBy({top:at[0].getBoundingClientRect().top-at[1],behavior:'instant'});
   [].forEach.call(document.querySelectorAll('#map a[data-ja]'),function(e){if(!e._en)e._en=e.getAttribute('aria-label');e.setAttribute('aria-label',v==='ja'?e.dataset.ja:e._en)});
-  dispatchEvent(new Event('resize'))}
+  dispatchEvent(new Event('resize'));if(v==='ja'){if(document.readyState==='complete')news();else addEventListener('load',news)}}
 var SIDE=/\/1-(updated|jpn)(?=\/|$)/;
 function say(v){if(v===now)return;
   if(SIDE.test(location.pathname))try{history.replaceState(null,'',location.pathname.replace(SIDE,v==='ja'?'/1-jpn':'/1-updated')+location.search+location.hash)}catch(e){}
