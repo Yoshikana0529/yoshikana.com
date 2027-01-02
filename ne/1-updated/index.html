@@ -1033,6 +1033,16 @@ html.ja .story .jp{font-family:"ne-news","tot-shizukasmudgemin-stdn","Shippori M
 .place .limit a{position:relative;color:inherit;text-decoration:none} .place .limit a::after{content:"";position:absolute;inset:-16px -28px} .place.ord .facts{z-index:4}
 @media (hover:hover){.place .limit a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}} .place .limit a:focus-visible{outline:1px solid currentColor;outline-offset:6px}
 .place.open .limit a{pointer-events:none;visibility:hidden;transition:visibility 0s .6s}
+
+
+.cardpic{display:contents}
+@media (max-width:700px){
+  html.o4:not(.o5) #about .card{display:block;width:100%;height:auto;aspect-ratio:1060/1146;object-fit:fill;margin:0;position:relative;z-index:9}
+  html.o4:not(.o5) #about .in{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;background:none;box-shadow:none}
+  html.o4 #about.cardend .in,html.o4 #about.cardend.turned .in,#about.nudge:not(.turned) .in{transform:none;animation:none}
+  #about.cardend .card{transform:perspective(1200px) rotateY(0)} #about.cardend.turned .card{transform:perspective(1200px) rotateY(180deg)}
+  #about .cardback{background:url(../img/card-back-m.webp) 50% 50%/100% 100% no-repeat}
+}
 </style>
 </head>
 <body>
@@ -1195,7 +1205,7 @@ html.ja .story .jp{font-family:"ne-news","tot-shizukasmudgemin-stdn","Shippori M
   </div>
 </section>
 <section class="g light" id="about" aria-labelledby="about-h">
-  <img class="card" src="../img/card-front-1440.webp" srcset="../img/card-front-1440.webp 1440w, ../img/card-front-2560.webp 2560w" sizes="100vw" alt="" decoding="async" loading="lazy">
+  <picture class="cardpic"><source media="(max-width:700px)" srcset="../img/card-front-m.webp" width="1060" height="1146"><img class="card" src="../img/card-front-1440.webp" srcset="../img/card-front-1440.webp 1440w, ../img/card-front-2560.webp 2560w" sizes="100vw" alt="" decoding="async" loading="lazy"></picture>
   <div class="in">
         <svg class="mark" viewBox="0 0 298.62 246.36" aria-hidden="true"><use href="#pRoots" fill="currentColor"/></svg>
     <h2 id="about-h">No journey is<br>made <i>twice.</i></h2>
